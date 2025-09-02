@@ -1,0 +1,53 @@
+include:
+- eval/*
+kind: ArchiveUploadSpec
+name: eval-hNgE
+
+---
+apiVersion: fission.io/v1
+kind: Package
+metadata:
+  creationTimestamp: null
+  name: calc-eval-8db778d3-8f0a-4bcd-8cd2-b37897cc2c3c
+spec:
+  deployment:
+    checksum: {}
+  environment:
+    name: python
+    namespace: ""
+  source:
+    checksum: {}
+    type: url
+    url: archive://eval-hNgE
+status:
+  buildstatus: pending
+  lastUpdateTimestamp: "2025-09-02T13:31:26Z"
+
+---
+apiVersion: fission.io/v1
+kind: Function
+metadata:
+  creationTimestamp: null
+  name: calc-eval
+spec:
+  InvokeStrategy:
+    ExecutionStrategy:
+      ExecutorType: poolmgr
+      MaxScale: 0
+      MinScale: 0
+      SpecializationTimeout: 120
+      TargetCPUPercent: 0
+    StrategyType: execution
+  concurrency: 500
+  environment:
+    name: python
+    namespace: ""
+  functionTimeout: 60
+  idletimeout: 120
+  package:
+    functionName: eval.main
+    packageref:
+      name: calc-eval-8db778d3-8f0a-4bcd-8cd2-b37897cc2c3c
+      namespace: ""
+  requestsPerPod: 1
+  resources: {}
